@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Predict Fraud</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input[type="number"], input[type="text"] { width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px; }
+        button { background-color: #007bff; color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; }
+        button:hover { background-color: #0056b3; }
+        .container { max-width: 600px; margin: 0 auto; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Enter Transaction Details</h2>
+        <form action="/predict" method="post">
+            <div class="form-group">
+                <label for="step">Step (Time Unit):</label>
+                <input type="number" id="step" name="step" placeholder="1-743" required>
+            </div>
+            <div class="form-group">
+                <label for="type">Transaction Type (0=CASH_OUT, 1=TRANSFER, 2=PAYMENT, 3=DEBIT, 4=CASH_IN):</label>
+                <input type="number" id="type" name="type" placeholder="0-4" min="0" max="4" required>
+            </div>
+            <div class="form-group">
+                <label for="amount">Amount:</label>
+                <input type="number" id="amount" name="amount" placeholder="Transaction amount" step="0.01" required>
+            </div>
+            <div class="form-group">
+                <label for="oldbalanceOrg">Old Balance (Origin):</label>
+                <input type="number" id="oldbalanceOrg" name="oldbalanceOrg" placeholder="Initial balance before transaction" step="0.01" required>
+            </div>
+            <div class="form-group">
+                <label for="newbalanceOrig">New Balance (Origin):</label>
+                <input type="number" id="newbalanceOrig" name="newbalanceOrig" placeholder="Balance after transaction" step="0.01" required>
+            </div>
+            <button type="submit">Predict Fraud</button>
+        </form>
+    </div>
+</body>
+</html>

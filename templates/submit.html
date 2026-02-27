@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 60px 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            max-width: 500px;
+            margin: 20px;
+            animation: slideIn 0.5s ease-out;
+        }
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .result-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        .prediction-text {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            padding: 20px;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+        }
+        .fraud {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+            box-shadow: 0 10px 30px rgba(238, 90, 36, 0.4);
+        }
+        .not-fraud {
+            background: linear-gradient(45deg, #00d2d3, #01a3a4);
+            box-shadow: 0 10px 30px rgba(1, 163, 164, 0.4);
+        }
+        .btn {
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+        .btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-3px);
+        }
+        .additional-info {
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            font-size: 0.9rem;
+            opacity: 0.8;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        {% if "Fraud" in prediction_text %}
+            <div class="result-icon">⚠️</div>
+            <div class="prediction-text fraud">{{ prediction_text }}</div>
+            <div class="additional-info">
+                <strong>⚠️ High Risk Detected!</strong><br>
+                This transaction shows characteristics commonly associated with fraudulent activity. 
+                Please verify the transaction details and consider additional security measures.
+            </div>
+        {% else %}
+            <div class="result-icon">✅</div>
+            <div class="prediction-text not-fraud">{{ prediction_text }}</div>
+            <div class="additional-info">
+                <strong>✅ Transaction Appears Safe</strong><br>
+                This transaction shows normal patterns and appears to be legitimate. 
+                Continue monitoring as usual.
+            </div>
+        {% endif %}
+        
+        <a href="/" class="btn">Back to Home</a>
+        <a href="/predict_page" class="btn" style="margin-left: 10px;">New Prediction</a>
+    </div>
+</body>
+</html>
